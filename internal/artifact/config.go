@@ -112,6 +112,9 @@ func validateVolumes(obj *unstructured.Unstructured, artifactType string, diskNa
 	if err != nil {
 		return nil, InvalidArtifactf("invalid dataVolumeTemplates: %w", err)
 	}
+	if artifactType == ArtifactTypeVM && len(dvts) > 0 {
+		return nil, InvalidArtifactf("dataVolumeTemplates are not allowed in a VirtualMachine artifact")
+	}
 
 	var refs []pvcRef
 	for _, v := range volumes {
